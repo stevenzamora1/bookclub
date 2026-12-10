@@ -64,86 +64,665 @@ window.START_YEAR = 2026;
 
 <script type="application/json" id="seed">
 {
-  "club": { "name": "Communist China Book Club🌭", "year": "2026", "zodiac": "Year of the Horse" },
-  "members": [
-    { "id": "steven", "name": "Steven", "emoji": "" },
-    { "id": "mia", "name": "Mia", "emoji": "🌭" }
-  ],
-  "meta": { "updatedBy": "", "updatedAt": "" },
-  "backlog": [],
+  "top5": {
+    "steven": {
+      "club": [
+        {
+          "title": "Jane Eyre",
+          "author": "Charlotte Brontë",
+          "cover": "https://cdn.thestorygraph.com/onjhu8b7du6xa9lw1xcb9r1e8j6o"
+        },
+        {
+          "title": "1984",
+          "author": "George Orwell",
+          "cover": "https://cdn.thestorygraph.com/v43bj24inkwioiogb5uz8nqmpnpw"
+        },
+        {
+          "title": "White Nights",
+          "author": "Fyodor Dostoevsky",
+          "cover": "https://cdn.thestorygraph.com/7nsa992ub1qtovnxaeoadu72bbzm"
+        },
+        {
+          "title": "Sense and Sensibility",
+          "author": "Jane Austen",
+          "cover": "https://cdn.thestorygraph.com/mnia0lybpaa3j6qd4ujt7i83llcm"
+        },
+        {
+          "title": "Fourth Wing",
+          "author": "Rebecca Yarros",
+          "cover": "https://covers.openlibrary.org/b/id/14407898-L.jpg"
+        }
+      ],
+      "own": [
+        {
+          "title": "Dark Age",
+          "author": "Pierce Brown",
+          "cover": "https://cdn.thestorygraph.com/dr1aooeki6wqrt9ssdyctuo6slfw"
+        },
+        {
+          "title": "Dune",
+          "author": "Frank Herbert",
+          "cover": "https://cdn.thestorygraph.com/w6o0wje4asxwhnbjkgs0mrpchwo4"
+        },
+        {
+          "title": "Babel",
+          "author": "R.F. Kuang",
+          "cover": "https://cdn.thestorygraph.com/z89ry1h1n8th629sfacq3ispjkyw"
+        },
+        {
+          "title": "Blood Over Bright Haven",
+          "author": "M.L. Wang",
+          "cover": "https://cdn.thestorygraph.com/mrimwfuejue3m1xlp3epi5xt5xoe"
+        },
+        {
+          "title": "This Inevitable Ruin",
+          "author": "Matt Dinniman",
+          "cover": "https://cdn.thestorygraph.com/0ehjula3pk3nb230yhx1ubsgwx02"
+        }
+      ]
+    },
+    "mia": {
+      "club": [
+        {
+          "title": "Fourth Wing",
+          "author": "Rebecca Yarros",
+          "cover": "https://covers.openlibrary.org/b/id/14407898-L.jpg"
+        },
+        {
+          "title": "Haunting Adeline",
+          "author": "H. D. Carlton",
+          "cover": "https://covers.openlibrary.org/b/id/12992962-L.jpg"
+        },
+        {
+          "title": "Twilight",
+          "author": "Stephenie Meyer",
+          "cover": "https://cdn.thestorygraph.com/9ivelxjmykp72jsjhukz97f9e2uo"
+        },
+        {
+          "title": "Normal People",
+          "author": "Sally Rooney",
+          "cover": "https://covers.openlibrary.org/b/id/8794265-L.jpg"
+        },
+        {
+          "title": "1984",
+          "author": "George Orwell",
+          "cover": "https://cdn.thestorygraph.com/v43bj24inkwioiogb5uz8nqmpnpw"
+        }
+      ],
+      "own": [
+        {
+          "title": "Insatiable",
+          "author": "",
+          "cover": "https://covers.openlibrary.org/b/id/15251574-L.jpg"
+        },
+        {
+          "title": "Psychotic Obsession",
+          "author": "Leigh Rivers",
+          "cover": "https://cdn.thestorygraph.com/591qnpecf11eqp4ex2al63rpwswr"
+        },
+        {
+          "title": "Threshing Day",
+          "author": "Rebecca Yarros",
+          "cover": "https://cdn.thestorygraph.com/0ds8n9ci2ovhoymoqa2ggf2sxbdi"
+        },
+        {
+          "title": "The Score",
+          "author": "Elle Kennedy",
+          "cover": "https://cdn.thestorygraph.com/7qsejo8zhhlk9pi9f5j48ues31nc"
+        },
+        {
+          "title": "Lights Out",
+          "author": "Navessa Allen",
+          "cover": "https://cdn.thestorygraph.com/ksx6w3udpy1mmw7ypy897azzv1lt"
+        }
+      ]
+    }
+  },
   "theme": {
-    "--bg": "#16100e", "--fg": "#f0e6d6", "--card": "#efe3d0", "--card-fg": "#1a1310",
-    "--accent": "#d6291e", "--gold": "#e5a93c",
-    "--reader-a": "#d6291e", "--reader-b": "#2e7d64", "--radius": "2px"
+    "--bg": "#16100e",
+    "--fg": "#f0e6d6",
+    "--card": "#efe3d0",
+    "--card-fg": "#1a1310",
+    "--accent": "#d6291e",
+    "--gold": "#e5a93c",
+    "--reader-a": "#d6291e",
+    "--reader-b": "#2e7d64",
+    "--radius": "2px"
   },
   "months": [
     {
-      "id": "may", "name": "May", "bom": null,
+      "boms": [],
+      "id": "may",
       "top": [
-        { "member": "steven", "title": "Golden Son", "author": "Pierce Brown", "score": 5,
-          "cover": "", "pages": null, "genres": [],
-          "quotes": ["How can I live with this? If I don't pull the trigger, millions will die. If you pull it, you accept that billions should live as slaves."] },
-        { "member": "mia", "title": "The Score", "author": "Elle Kennedy", "score": 3.5,
-          "cover": "", "pages": null, "genres": [],
-          "quotes": ["Please baby, I've been such a good boy."] }
+        {
+          "member": "steven",
+          "genres": [
+            "Resistance to Government",
+            "Undercover Operations",
+            "Space Colonies"
+          ],
+          "cover": "https://cdn.thestorygraph.com/w6o0wje4asxwhnbjkgs0mrpchwo4",
+          "title": "Dune",
+          "pages": 687,
+          "author": "Frank Herbert",
+          "quotes": [
+            "How can I live with this? If I don't pull the trigger, millions will die. If you pull it, you accept that billions should live as slaves."
+          ],
+          "score": 5,
+          "mainGenre": "Science Fiction"
+        },
+        {
+          "cover": "https://cdn.thestorygraph.com/7qsejo8zhhlk9pi9f5j48ues31nc",
+          "author": "Elle Kennedy",
+          "quotes": [
+            "Please baby, I've been such a good boy."
+          ],
+          "member": "mia",
+          "score": 3.5,
+          "title": "The Score",
+          "pages": 354,
+          "genres": [
+            "Anthology",
+            "Sports"
+          ],
+          "mainGenre": ""
+        }
+      ],
+      "name": "May"
+    },
+    {
+      "boms": [
+        {
+          "quotes": {
+            "steven": [
+              "Libraries were full of ideas — perhaps the most dangerous and powerful of all weapons."
+            ],
+            "mia": [
+              "She was his fastest, but he'd never been able to quell the wildness within her."
+            ]
+          },
+          "author": "Sarah J. Maas",
+          "cover": "https://cdn.thestorygraph.com/70ffuzz20hhxabv8n0zbcxskfuxh",
+          "pickedBy": "mia",
+          "scores": {
+            "mia": 4.5,
+            "steven": 3.25
+          },
+          "title": "Throne of Glass",
+          "pages": 432,
+          "mainGenre": "",
+          "genres": [
+            "Assassins",
+            "Princes",
+            "Courts and Courtiers"
+          ],
+          "finishedFirst": "mia",
+          "storygraph": 4.18
+        }
+      ],
+      "id": "june",
+      "top": [
+        {
+          "title": "Morning Star",
+          "author": "Pierce Brown",
+          "quotes": [
+            "I will make a house for you in the Vale of your fathers. It will be beside my own. Join me there when you die. But I am no builder. So take your time. We will wait."
+          ],
+          "pages": 672,
+          "score": 5,
+          "mainGenre": "",
+          "genres": [
+            "Resistance to Government",
+            "Space Colonies",
+            "Dystopian"
+          ],
+          "cover": "https://covers.openlibrary.org/b/id/8566174-L.jpg",
+          "member": "steven"
+        },
+        {
+          "author": "Navessa Allen",
+          "quotes": [
+            "But did you ever stop to consider whether or not YOU were safe with me."
+          ],
+          "score": 4,
+          "title": "Lights Out",
+          "pages": 416,
+          "cover": "https://cdn.thestorygraph.com/ksx6w3udpy1mmw7ypy897azzv1lt",
+          "genres": [
+            "Romance",
+            "Funny",
+            "Dual Pov"
+          ],
+          "mainGenre": "",
+          "member": "mia"
+        }
+      ],
+      "name": "June"
+    },
+    {
+      "boms": [
+        {
+          "pickedBy": "",
+          "cover": "https://covers.openlibrary.org/b/id/8794265-L.jpg",
+          "quotes": {
+            "steven": [
+              "He feels like he ruined the life of everyone who has ever even marginally liked him."
+            ],
+            "mia": [
+              "Marianne, I'm not a religious person, but I do sometimes think God made you for me."
+            ]
+          },
+          "author": "Sally Rooney",
+          "mainGenre": "",
+          "title": "Normal People",
+          "scores": {
+            "steven": 3,
+            "mia": 3
+          },
+          "pages": 304,
+          "finishedFirst": "",
+          "genres": [
+            "Romance",
+            "Man-Woman Relationships",
+            "Contemporary"
+          ],
+          "storygraph": 3.81
+        }
+      ],
+      "id": "july",
+      "top": [
+        {
+          "author": "",
+          "quotes": [
+            "You irritate me. You're a poisonous snake that won't fuck off from my mind. You're everywhere yet nowhere. A fucking disease.",
+            "At least I got to kiss her."
+          ],
+          "score": 5,
+          "title": "Insatiable",
+          "pages": 421,
+          "mainGenre": "",
+          "cover": "https://covers.openlibrary.org/b/id/15251574-L.jpg",
+          "genres": [
+            "Dark Romance",
+            "Bully",
+            "Rich Hero"
+          ],
+          "member": "mia"
+        },
+        {
+          "mainGenre": "",
+          "genres": [],
+          "score": 5,
+          "member": "steven",
+          "title": "Blood Over Bright Haven",
+          "pages": 527,
+          "author": "M.L. Wang",
+          "quotes": [],
+          "cover": "https://cdn.thestorygraph.com/mrimwfuejue3m1xlp3epi5xt5xoe"
+        }
+      ],
+      "name": "July"
+    },
+    {
+      "top": [
+        {
+          "author": "Matt Dinniman",
+          "quotes": [],
+          "cover": "https://cdn.thestorygraph.com/0ehjula3pk3nb230yhx1ubsgwx02",
+          "mainGenre": "",
+          "title": "This Inevitable Ruin",
+          "pages": 870,
+          "member": "steven",
+          "genres": [],
+          "score": 5
+        },
+        {
+          "title": "Psychotic Obsession",
+          "author": "Leigh Rivers",
+          "pages": 390,
+          "quotes": [],
+          "score": 5,
+          "mainGenre": "",
+          "genres": [],
+          "cover": "https://cdn.thestorygraph.com/591qnpecf11eqp4ex2al63rpwswr",
+          "member": "mia"
+        }
+      ],
+      "boms": [
+        {
+          "scores": {
+            "steven": 2,
+            "mia": 3.5
+          },
+          "finishedFirst": "",
+          "cover": "https://covers.openlibrary.org/b/id/12992962-L.jpg",
+          "pickedBy": "",
+          "mainGenre": "",
+          "genres": [
+            "Dark Romance",
+            "Romance",
+            "Dark"
+          ],
+          "quotes": {
+            "steven": [],
+            "mia": []
+          },
+          "author": "H. D. Carlton",
+          "title": "Haunting Adeline",
+          "pages": 624,
+          "storygraph": 3.71
+        }
+      ],
+      "id": "august",
+      "name": "August"
+    },
+    {
+      "name": "September",
+      "top": [
+        {
+          "member": "steven",
+          "cover": "https://cdn.thestorygraph.com/dr1aooeki6wqrt9ssdyctuo6slfw",
+          "genres": [],
+          "score": 5,
+          "mainGenre": "",
+          "title": "Dark Age",
+          "pages": 757,
+          "author": "Pierce Brown",
+          "quotes": []
+        },
+        {
+          "title": "Tuesdays with Morrie",
+          "pages": 210,
+          "author": "Mitch Albom",
+          "quotes": [],
+          "score": 5,
+          "mainGenre": "",
+          "genres": [],
+          "cover": "https://cdn.thestorygraph.com/8mhbcsovotv9tbg6oak5lsfga4op",
+          "member": "mia"
+        }
+      ],
+      "id": "september",
+      "boms": [
+        {
+          "cover": "https://cdn.thestorygraph.com/v43bj24inkwioiogb5uz8nqmpnpw",
+          "pickedBy": "steven",
+          "finishedFirst": "mia",
+          "quotes": {
+            "steven": [],
+            "mia": []
+          },
+          "author": "George Orwell",
+          "mainGenre": "",
+          "scores": {
+            "steven": null,
+            "mia": null
+          },
+          "title": "1984",
+          "pages": 304,
+          "genres": [
+            "Vampires",
+            "Grail",
+            "Fantasy"
+          ],
+          "storygraph": 4.07
+        },
+        {
+          "genres": [],
+          "title": "Fruit Fly",
+          "scores": {
+            "steven": 3.5,
+            "mia": 3
+          },
+          "pages": 416,
+          "finishedFirst": "mia",
+          "quotes": {
+            "steven": [],
+            "mia": []
+          },
+          "author": "Josh Silver",
+          "cover": "https://cdn.thestorygraph.com/7oyto83lqkmqw72btrp6rbpedpvi",
+          "mainGenre": "",
+          "pickedBy": "mutual",
+          "storygraph": 4.14
+        }
       ]
     },
     {
-      "id": "june", "name": "June",
-      "bom": {
-        "title": "Throne of Glass", "author": "Sarah J. Maas", "goodreads": 4.18,
-        "cover": "", "pages": null, "genres": [],
-        "scores": { "steven": 3.25, "mia": 4.5 },
-        "quotes": {
-          "steven": ["Libraries were full of ideas — perhaps the most dangerous and powerful of all weapons."],
-          "mia": ["She was his fastest, but he'd never been able to quell the wildness within her."]
-        }
-      },
       "top": [
-        { "member": "steven", "title": "Morning Star", "author": "Pierce Brown", "score": 5,
-          "cover": "", "pages": null, "genres": [],
-          "quotes": ["I will make a house for you in the Vale of your fathers. It will be beside my own. Join me there when you die. But I am no builder. So take your time. We will wait."] },
-        { "member": "mia", "title": "Lights Out", "author": "Navessa Allen", "score": 4,
-          "cover": "", "pages": null, "genres": [],
-          "quotes": ["But did you ever stop to consider whether or not YOU were safe with me."] }
-      ]
+        {
+          "cover": "https://cdn.thestorygraph.com/860j24sewthqjiylw2f5x2g60cf3",
+          "author": "Stephen King",
+          "quotes": [],
+          "mainGenre": "",
+          "title": "Carrie",
+          "pages": 306,
+          "member": "steven",
+          "genres": [],
+          "score": 5
+        },
+        {
+          "title": "Onxy Storm",
+          "pages": 544,
+          "author": "Rebecca Yarros",
+          "quotes": [],
+          "mainGenre": "",
+          "score": 4.5,
+          "genres": [],
+          "cover": "https://cdn.thestorygraph.com/jyvke2b0aratu1rr16e8tx8jzk59",
+          "member": "mia"
+        }
+      ],
+      "id": "october",
+      "boms": [
+        {
+          "genres": [
+            "Fantasía",
+            "Fantasy",
+            "Ficciones"
+          ],
+          "finishedFirst": "steven",
+          "title": "Fourth Wing",
+          "pages": 522,
+          "pickedBy": "mia",
+          "mainGenre": "",
+          "scores": {
+            "mia": null,
+            "steven": null
+          },
+          "cover": "https://covers.openlibrary.org/b/id/14407898-L.jpg",
+          "quotes": {
+            "steven": [],
+            "mia": []
+          },
+          "author": "Rebecca Yarros",
+          "storygraph": 4.56
+        },
+        {
+          "cover": "https://cdn.thestorygraph.com/7nsa992ub1qtovnxaeoadu72bbzm",
+          "scores": {
+            "steven": null,
+            "mia": null
+          },
+          "mainGenre": "",
+          "finishedFirst": "steven",
+          "genres": [],
+          "pickedBy": "mia",
+          "title": "White Nights",
+          "pages": 80,
+          "quotes": {
+            "steven": [],
+            "mia": []
+          },
+          "author": "Fyodor Dostoevsky",
+          "storygraph": 3.92
+        }
+      ],
+      "name": "October"
     },
     {
-      "id": "july", "name": "July",
-      "bom": {
-        "title": "Normal People", "author": "Sally Rooney", "goodreads": 3.81,
-        "cover": "", "pages": null, "genres": [],
-        "scores": { "steven": 3, "mia": 3 },
-        "quotes": {
-          "steven": ["He feels like he ruined the life of everyone who has ever even marginally liked him."],
-          "mia": ["Marianne, I'm not a religious person, but I do sometimes think God made you for me."]
+      "boms": [
+        {
+          "title": "Twilight",
+          "pages": 498,
+          "quotes": {
+            "steven": [],
+            "mia": []
+          },
+          "author": "Stephenie Meyer",
+          "pickedBy": "mia",
+          "genres": [
+            "Dark Romance",
+            "Abduction",
+            "Dual Pov"
+          ],
+          "finishedFirst": "steven",
+          "mainGenre": "",
+          "scores": {
+            "steven": 2,
+            "mia": 3.75
+          },
+          "cover": "https://cdn.thestorygraph.com/9ivelxjmykp72jsjhukz97f9e2uo",
+          "storygraph": 3.24
+        },
+        {
+          "genres": [],
+          "pickedBy": "mia",
+          "title": "Sense and Sensibility",
+          "pages": 381,
+          "scores": {
+            "steven": 4,
+            "mia": 3.25
+          },
+          "mainGenre": "",
+          "quotes": {
+            "steven": [],
+            "mia": []
+          },
+          "author": "Jane Austen",
+          "finishedFirst": "steven",
+          "cover": "https://cdn.thestorygraph.com/mnia0lybpaa3j6qd4ujt7i83llcm",
+          "storygraph": 3.96
         }
-      },
+      ],
+      "id": "november",
       "top": [
-        { "member": "steven", "title": "The Butcher's Masquerade", "author": "Matt Dinniman", "score": 5,
-          "cover": "", "pages": null, "genres": [], "quotes": [] },
-        { "member": "mia", "title": "Insatiable", "author": "", "score": 5,
-          "cover": "", "pages": null, "genres": [],
-          "quotes": ["You irritate me. You're a poisonous snake that won't fuck off from my mind. You're everywhere yet nowhere. A fucking disease.",
-                     "At least I got to kiss her."] }
-      ]
+        {
+          "score": 5,
+          "author": "R.F. Kuang",
+          "quotes": [],
+          "title": "Babel",
+          "pages": 544,
+          "mainGenre": "",
+          "cover": "https://cdn.thestorygraph.com/z89ry1h1n8th629sfacq3ispjkyw",
+          "genres": [],
+          "member": "steven"
+        },
+        {
+          "member": "mia",
+          "cover": "https://cdn.thestorygraph.com/0ds8n9ci2ovhoymoqa2ggf2sxbdi",
+          "mainGenre": "",
+          "genres": [],
+          "score": 4.75,
+          "title": "Threshing Day",
+          "pages": 204,
+          "author": "Rebecca Yarros",
+          "quotes": []
+        }
+      ],
+      "name": "November"
     },
-    { "id": "august", "name": "August",
-      "bom": { "title": "Haunting Adeline", "author": "H. D. Carlton", "goodreads": 3.94,
-        "cover": "", "pages": null, "genres": [], "scores": {}, "quotes": {} }, "top": [] },
-    { "id": "september", "name": "September",
-      "bom": { "title": "Empire of the Vampire", "author": "Jay Kristoff", "goodreads": 4.33,
-        "cover": "", "pages": null, "genres": [], "scores": {}, "quotes": {} }, "top": [] },
-    { "id": "october", "name": "October",
-      "bom": { "title": "Fourth Wing", "author": "Rebecca Yarros", "goodreads": 4.56,
-        "cover": "", "pages": null, "genres": [], "scores": {}, "quotes": {} }, "top": [] },
-    { "id": "november", "name": "November",
-      "bom": { "title": "Hunting Adeline", "author": "H. D. Carlton", "goodreads": 4.07,
-        "cover": "", "pages": null, "genres": [], "scores": {}, "quotes": {} }, "top": [] },
-    { "id": "december", "name": "December",
-      "bom": { "title": "Anxious People", "author": "Fredrik Backman", "goodreads": 4.16,
-        "cover": "", "pages": null, "genres": [], "scores": {}, "quotes": {} }, "top": [] }
-  ]
+    {
+      "top": [],
+      "name": "December",
+      "id": "december",
+      "boms": [
+        {
+          "genres": [
+            "Humorous",
+            "Sweden",
+            "Germanic Literature"
+          ],
+          "title": "Jane Eyre",
+          "pickedBy": "",
+          "pages": 620,
+          "scores": {
+            "steven": 5,
+            "mia": 3.5
+          },
+          "cover": "https://cdn.thestorygraph.com/onjhu8b7du6xa9lw1xcb9r1e8j6o",
+          "finishedFirst": "",
+          "quotes": {
+            "steven": [],
+            "mia": []
+          },
+          "author": "Charlotte Brontë",
+          "mainGenre": "",
+          "storygraph": 4.12
+        },
+        {
+          "quotes": {
+            "steven": [],
+            "mia": []
+          },
+          "mainGenre": "",
+          "author": "Stephen King",
+          "finishedFirst": "",
+          "pickedBy": "",
+          "cover": "https://cdn.thestorygraph.com/vm7gzndobe7gzxfje7h5odjzg8c6",
+          "scores": {
+            "steven": null,
+            "mia": null
+          },
+          "title": "The Shining",
+          "pages": 659,
+          "genres": [],
+          "storygraph": 4.21
+        }
+      ]
+    }
+  ],
+  "club": {
+    "zodiac": "Year of the Horse",
+    "name": "Communist China Book Club🌭",
+    "year": "2026"
+  },
+  "members": [
+    {
+      "name": "Steven",
+      "id": "steven",
+      "emoji": ""
+    },
+    {
+      "id": "mia",
+      "emoji": "🌭",
+      "name": "Mia"
+    }
+  ],
+  "themeMode": "auto",
+  "backlog": [],
+  "tbr": [
+    {
+      "id": "murohaw5p7bjk",
+      "title": "Dracula",
+      "author": "Bram Stoker",
+      "addedBy": "mia",
+      "plan": "",
+      "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1745309794i/588495.jpg",
+      "pages": 384,
+      "genres": [
+        "Horror",
+        "Horror Stories",
+        "Horror Tales"
+      ],
+      "mainGenre": "",
+      "addedAt": "2026-10-03T00:53:04.997Z"
+    }
+  ],
+  "meta": {
+    "updatedBy": "",
+    "updatedAt": ""
+  }
 }
 </script>
 
@@ -945,6 +1524,11 @@ let YEAR = Number(window.START_YEAR) || 2026;
 let view = null;              // null | 'month' | 'wrapped' | 'top5'
 let openMonth = null, editing = false, me = null;
 let FB = null, docRef = null, unsub = null, saveTimer = null;
+// 'loading' until the SERVER has confirmed what this year holds. Nothing is ever
+// saved, and the year is never seeded, while this is anything but 'ready': a write
+// made from a guessed-empty year would overwrite the real one.
+let yearState = 'loading';
+const yearReady = () => !FB || yearState === 'ready';
 const LOCAL = {};             // year -> data, used when Firebase is off
 
 const $ = (s,r=document)=>r.querySelector(s);
@@ -1011,12 +1595,16 @@ function blankYear(y, from){
 /* A shared book ("read together"). A month keeps a LIST of these in m.boms,
    so one month can hold one book, two, or as many as you got through. */
 function newBom(init){
-  return Object.assign({ title:'', author:'', goodreads:null, cover:'', pages:null, genres:[], mainGenre:'',
+  return Object.assign({ title:'', author:'', storygraph:null, cover:'', pages:null, genres:[], mainGenre:'',
     pickedBy:'', finishedFirst:'', scores:{}, quotes:Object.fromEntries(DATA.members.map(x=>[x.id,[]])) }, init||{});
 }
 const bookKey = b => (String(b.title||'')+'|'+String(b.author||'')).trim().toLowerCase();
 function tidyBom(b, members){
   b.title = b.title || '';
+  // older saves and backups stored the shared rating as b.goodreads
+  if (b.storygraph == null && b.goodreads != null) b.storygraph = b.goodreads;
+  delete b.goodreads;
+  b.storygraph = num(b.storygraph);
   b.author = b.author || '';
   b.cover = b.cover || '';
   b.pages = num(b.pages);
@@ -1152,35 +1740,70 @@ async function loadYear(y){
     return;
   }
   if (unsub){ unsub(); unsub = null; }
+  yearState = 'loading';
   setStatus('saving','Loading '+YEAR);
   const fs = FB.fs;
   docRef = fs.doc(FB.db, window.COLLECTION, String(YEAR));
+
+  // Live updates. A cached snapshot is ignored: only the server decides what this
+  // year holds, so a stale or empty cache can never stand in for the real thing.
+  const watchYear = () => {
+    unsub = fs.onSnapshot(docRef, { includeMetadataChanges:true }, s=>{
+      if (s.metadata.hasPendingWrites) return;     // our own save echoing back
+      if (s.metadata.fromCache) return;            // not confirmed by the server
+      if (!s.exists()) return;                     // deleted is never assumed
+      const next = s.data();
+      if (!next || !next.months) return;
+      yearState = 'ready';                         // the server has spoken: saving is safe again
+      if (editing) return;                         // don't move the page under someone typing
+      DATA = migrate(next);
+      applyTheme(); syncPanelInputs(); render();
+      if (view) renderSheet();
+      setStatus('live','All changes saved'); paintLastEdit();
+    }, ()=>{ yearState = 'error'; setStatus('err','Lost connection — changes are not saving'); });
+  };
+
   try {
-    const snap = await fs.getDoc(docRef);
+    // Straight from the server. getDoc would happily answer "no such year" out of an
+    // empty offline cache, and seeding on that answer is what wiped 2026 in December.
+    let snap;
+    if (typeof fs.getDocFromServer === 'function'){
+      snap = await fs.getDocFromServer(docRef);
+    } else {
+      snap = await fs.getDoc(docRef);
+      if (snap.metadata.fromCache) throw new Error('offline');
+    }
+
     if (!snap.exists()){
       const fresh = (String(YEAR) === String(window.START_YEAR))
         ? migrate(JSON.parse(JSON.stringify(SEED)))
         : migrate(blankYear(YEAR, DATA || SEED));
       fresh.club.year = String(YEAR);
+      delete fresh.tbr;              // the TBR lives in its own document
       await fs.setDoc(docRef, fresh);
       DATA = fresh;
     } else {
       DATA = migrate(snap.data());
     }
+    yearState = 'ready';
     afterLoad();
-    unsub = fs.onSnapshot(docRef, s=>{
-      if (!s.exists() || s.metadata.hasPendingWrites) return;
-      if (editing) return;
-      const next = s.data();
-      if (!next || !next.months) return;
-      DATA = migrate(next);
-      applyTheme(); syncPanelInputs(); render();
-      if (view) renderSheet();
-      setStatus('live','All changes saved'); paintLastEdit();
-    }, ()=>setStatus('err','Lost connection'));
+    watchYear();
     setStatus('live','All changes saved');
   } catch(e){
-    setStatus('err','Could not load '+YEAR);
+    // The server could not be reached. Show the last copy this browser saw, if any,
+    // but create nothing and save nothing until the connection comes back.
+    yearState = 'error';
+    let cached = null;
+    try {
+      const c = await fs.getDoc(docRef);
+      if (c.exists()) cached = c.data();
+    } catch(_){}
+    DATA = migrate(cached || blankYear(YEAR, DATA || SEED));
+    afterLoad();
+    watchYear();                     // recovers by itself the moment the server answers
+    setStatus('err', cached
+      ? 'Offline — showing the last saved copy. Changes are NOT being saved.'
+      : 'Offline — could not load ' + YEAR + '. Changes are NOT being saved.');
   }
 }
 
@@ -1191,6 +1814,11 @@ function afterLoad(){
 
 async function saveNow(){
   if (!FB || !docRef) return;
+  // Never write over a year we have not actually read from the server.
+  if (!yearReady()){
+    setStatus('err','Not saved — '+YEAR+' never loaded. Refresh before editing.');
+    return;
+  }
   DATA.meta = { updatedBy: me||'', updatedAt: new Date().toISOString() };
   setStatus('saving','Saving');
   try { await FB.fs.setDoc(docRef, DATA); setStatus('live','All changes saved'); paintLastEdit(); }
@@ -1199,6 +1827,10 @@ async function saveNow(){
 function queueSave(){
   if (!FB) return;
   clearTimeout(saveTimer);
+  if (!yearReady()){
+    setStatus('err','Not saved — '+YEAR+' never loaded. Refresh before editing.');
+    return;
+  }
   setStatus('saving','Saving');
   saveTimer = setTimeout(saveNow, 700);
 }
@@ -1469,6 +2101,14 @@ function watchTbr(){
     if (tbrState === 'ready' && snap.metadata.hasPendingWrites) return;   // our own save echoing back
     // A cached copy saying "no TBR" may just mean this browser has never fetched it: wait for the server
     if (snap.metadata.fromCache && !snap.exists()) return;
+    // Server says there is no TBR document at all: fall back to the built-in copy
+    // rather than starting empty, so the list survives a lost document too.
+    if (!snap.exists() && Array.isArray(SEED.tbr) && SEED.tbr.length){
+      TBR = tidyTbr({ items: SEED.tbr }); tbrState = 'ready';
+      saveTbr();
+      if (DATA) render();
+      return;
+    }
     const fresh = tidyTbr(snap.exists() ? snap.data() : null);
     const changed = tbrState !== 'ready' || JSON.stringify(fresh.items) !== JSON.stringify(TBR.items);
     TBR = fresh; tbrState = 'ready';
@@ -1857,14 +2497,14 @@ function render(){
       : items.length>1 ? items.length+' books' : '';
 
     const body = items.map(b=>{
-      const g = shared && items.length===1 ? fmtScore(b.goodreads) : null;
+      const g = shared && items.length===1 ? fmtScore(b.storygraph) : null;
       return '<div class="cbook"><p class="card-title">'+esc(b.title||'Untitled')+'</p>'+
         (b.author?'<p class="card-author">'+esc(b.author)+'</p>':'')+
         '<div class="scores">'+
           (shared
             ? DATA.members.map(x=>scorePill(fmtScore((b.scores||{})[x.id]), memberLabel(x.id), readerColor(x.id))).join('')
             : scorePill(fmtScore(b.score), memberLabel(b.member), readerColor(b.member)))+
-          (g ? scorePill(g, 'Goodreads') : '')+
+          (g ? scorePill(g, 'StoryGraph') : '')+
         '</div></div>';
     }).join('') || planned.map(t=>
       '<div class="cbook"><p class="card-title">'+esc(t.title)+'</p>'+
@@ -1947,7 +2587,7 @@ function listColumns(){
     {key:'title', label:'Book', sort:true, dir:1},
     {key:'month', label:'Month', sort:true, dir:1},
     ...DATA.members.map(x=>({key:'s:'+x.id, label:memberLabel(x.id), sort:true, dir:-1, score:true})),
-    {key:'gr', label:'Goodreads', sort:true, dir:-1, score:true},
+    {key:'gr', label:'StoryGraph', sort:true, dir:-1, score:true},
     {key:'pages', label:'Pages', sort:true, dir:-1},
     {key:'type', label:'Type', sort:true, dir:1},
     {key:'genres', label:'Genres'}
@@ -1968,7 +2608,7 @@ function listRows(){
       add({ book:b, type:'together', typeLabel:'Read together', order:i, scores:scores,
         sub: pickLabel(b.pickedBy), subIcon: pickIcon(b.pickedBy),
         subColor: pickLabel(b.pickedBy) ? pickColor(b.pickedBy) : '',
-        gr:num(b.goodreads), pages:num(b.pages) });
+        gr:num(b.storygraph), pages:num(b.pages) });
     });
     (m.top||[]).forEach((b,i)=>{
       if (!b.title) return;
@@ -2481,7 +3121,7 @@ function bookTags(b){
     genreTags(b)+'</div>';
 }
 function scoreLine(b){
-  const s=b.scores||{}, g=fmtScore(b.goodreads);
+  const s=b.scores||{}, g=fmtScore(b.storygraph);
   return '<div class="scoreline">'+
     DATA.members.map(x=>{
       const v=fmtScore(s[x.id]);
@@ -2489,7 +3129,7 @@ function scoreLine(b){
         readerColor(x.id)+'">'+esc(memberLabel(x.id))+'</span><span class="val">'+
         (v===null?'—':v)+'<small>/5</small></span></div>';
     }).join('')+
-    '<div class="score '+(g?'':'empty')+'"><span class="lab">Goodreads</span>'+
+    '<div class="score '+(g?'':'empty')+'"><span class="lab">StoryGraph</span>'+
     '<span class="val">'+(g||'—')+'<small>/5</small></span></div>'+
   '</div>';
 }
@@ -2573,7 +3213,7 @@ function editView(m){
       '<button class="link" data-act="remove-bom" data-i="'+i+'">Remove</button></div><div class="row">'+
       '<label class="field"><span>Title</span><input type="text" data-f="'+p+'.title" value="'+esc(b.title)+'"></label>'+
       '<label class="field"><span>Author</span><input type="text" data-f="'+p+'.author" value="'+esc(b.author||'')+'"></label>'+
-      '<label class="field"><span>Goodreads average</span><input type="number" step="0.01" min="0" max="5" data-f="'+p+'.goodreads" value="'+esc(b.goodreads==null?'':b.goodreads)+'"></label>'+
+      '<label class="field"><span>StoryGraph average</span><input type="number" step="0.01" min="0" max="5" data-f="'+p+'.storygraph" value="'+esc(b.storygraph==null?'':b.storygraph)+'"></label>'+
       '<label class="field"><span>Pages</span><input type="number" step="1" min="0" data-f="'+p+'.pages" value="'+esc(b.pages==null?'':b.pages)+'"></label>'+
       '<label class="field"><span>Whose pick</span><select data-f="'+p+'.pickedBy">'+
         pickOptions(b.pickedBy, 'Not recorded')+'</select></label>'+
@@ -2760,7 +3400,7 @@ function statsFor(){
       }
       if (vals.length===2 && vals[0]!=null && vals[1]!=null){
         s.gaps.push({title:bom.title, month:m.name, a:vals[0], b:vals[1], gap:Math.abs(vals[0]-vals[1])});
-        const gr = num(bom.goodreads);
+        const gr = num(bom.storygraph);
         if (gr!=null) s.grDelta.push(((vals[0]+vals[1])/2) - gr);
       }
     });
@@ -2917,10 +3557,10 @@ function renderWrapped(){
   if (grAvg!=null){
     const harsher = grAvg < 0;
     html += '<div class="section-label">You vs everyone else</div>'+
-      '<div class="duel-card"><p class="bt">'+(harsher?'Harsher':'Softer')+' than Goodreads</p>'+
+      '<div class="duel-card"><p class="bt">'+(harsher?'Harsher':'Softer')+' than StoryGraph</p>'+
       '<p class="empty-note">On books of the month, your average sits '+
       Math.abs(grAvg).toFixed(2)+' points '+(harsher?'below':'above')+
-      ' the Goodreads score. Across '+s.grDelta.length+' book'+(s.grDelta.length>1?'s':'')+'.</p></div>';
+      ' the StoryGraph score. Across '+s.grDelta.length+' book'+(s.grDelta.length>1?'s':'')+'.</p></div>';
   }
 
   html += '<div class="section-label">Missing data?</div>'+
